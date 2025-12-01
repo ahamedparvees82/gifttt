@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>1 Year Anniversary ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+    body{
+      font-family:"Poppins",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+      overflow:hidden;
+      background:linear-gradient(to bottom,#ffffff 0,#ffeafb 35%,#ffd6f4 100%);
+      color:#fff;
+    }
+
+    /* FULL HEART RAIN BACKGROUND */
+    .heart-bg{
+      position:fixed;
+      inset:0;
+      overflow:hidden;
+      pointer-events:none;
+      z-index:0;
+    }
+    .heart-bg span{
+      position:absolute;
+      top:-10vh;
+      color:#ff68ba;
+      font-size:18px;
+      opacity:0.9;
+      animation:heartRain linear infinite;
+      filter:drop-shadow(0 0 6px rgba(255,104,186,0.8));
+    }
+    @keyframes heartRain{
+      0%{
+        transform:translateY(-10vh) translateX(0) scale(0.7);
+        opacity:0;
+      }
+      10%{opacity:1;}
+      100%{
+        transform:translateY(120vh) translateX(25px) scale(1.1);
+        opacity:0;
+      }
+    }
+
+    /* COMMON PAGE LAYOUT */
+    .page{
+      position:absolute;
+      inset:0;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:20px;
+      z-index:1;
+      opacity:0;
+      pointer-events:none;
+      transform:translateY(20px) scale(.98);
+      transition:opacity .6s ease, transform .6s ease;
+    }
+    .page.active{
+      opacity:1;
+      pointer-events:all;
+      transform:translateY(0) scale(1);
+    }
+
+    /* PAGE 1 */
+    .big-heart{
+      font-size:110px;
+      animation:beat 1.6s infinite, floatHeart 3.5s ease-in-out infinite;
+      text-shadow:0 0 25px rgba(255,123,203,0.9);
+    }
+    @keyframes beat{
+      0%,100%{transform:scale(1);}
+      50%{transform:scale(1.3);}
+    }
+    @keyframes floatHeart{
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(-10px);}
+    }
+    .title{
+      margin-top:22px;
+      font-size:30px;
+      font-weight:700;
+      color:#ff5fb7;
+      text-shadow:0 0 10px rgba(0,0,0,0.35);
+      animation:fadeInDown .8s ease forwards;
+    }
+    .subtitle{
+      margin-top:10px;
+      font-size:15px;
+      max-width:600px;
+      opacity:0;
+      color:#5b3050;
+      animation:fadeInUp .9s ease .25s forwards;
+    }
+
+    .btn{
+      margin-top:36px;
+      padding:11px 26px;
+      border-radius:999px;
+      border:none;
+      background:linear-gradient(90deg,#ff6fb4,#ff3b9b);
+      color:#fff;
+      font-size:15px;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 12px 28px rgba(255,76,158,0.7);
+      transition:.2s;
+      white-space:normal;
+      line-height:1.4;
+      animation:fadeInUp .9s ease .4s forwards;
+      opacity:0;
+    }
+    .btn:hover{
+      transform:translateY(-2px) scale(1.03);
+      box-shadow:0 16px 32px rgba(255,76,158,0.85);
+    }
+
+    /* PAGE 2 */
+    .heading{
+      font-size:26px;
+      font-weight:700;
+      color:#ff4f9f;
+      margin-bottom:18px;
+      text-shadow:0 0 10px rgba(0,0,0,.25);
+      opacity:0;
+    }
+    .page.active .heading{
+      animation:fadeInDown .7s ease forwards;
+    }
+    .textbox{
+      width:90%;
+      max-width:900px;
+      font-size:16px;
+      line-height:1.7;
+      color:#ffe6ff;
+      background:#261729;
+      border-radius:24px;
+      border:1px solid rgba(255,177,242,0.6);
+      padding:24px 26px;
+      box-shadow:0 22px 55px rgba(0,0,0,0.45);
+      text-align:justify;
+      opacity:0;
+      transform:translateY(15px);
+    }
+    .page.active .textbox{
+      animation:fadeInUp .8s ease .15s forwards;
+    }
+    .textbox span.highlight{
+      color:#ff9be4;
+      font-weight:600;
+    }
+    .btn.smallbtn{
+      margin-top:26px;
+      font-size:17px;
+      padding:10px 30px;
+      animation:none;
+    }
+    .page.active .btn.smallbtn{
+      animation:fadeInUp .7s ease .3s forwards;
+    }
+
+    /* PAGE 3 */
+    .final-card{
+      background:#261729;
+      border-radius:26px;
+      padding:26px 32px;
+      border:1px solid rgba(255,177,242,0.7);
+      box-shadow:0 26px 60px rgba(0,0,0,0.55);
+      max-width:780px;
+      width:90%;
+      opacity:0;
+      transform:scale(.9);
+    }
+    .page.active .final-card{
+      animation:popIn .7s ease forwards;
+    }
+    .final-text{
+      font-size:34px;
+      font-weight:700;
+      color:#ff66c2;
+      text-shadow:0 0 18px rgba(255,94,188,0.95);
+    }
+    .final-sub{
+      margin-top:10px;
+      font-size:15px;
+      opacity:.9;
+      color:#ffe6ff;
+    }
+
+    /* BASIC ANIMATIONS */
+    @keyframes fadeInUp{
+      from{opacity:0; transform:translateY(18px);}
+      to{opacity:1; transform:translateY(0);}
+    }
+    @keyframes fadeInDown{
+      from{opacity:0; transform:translateY(-18px);}
+      to{opacity:1; transform:translateY(0);}
+    }
+    @keyframes popIn{
+      0%{opacity:0; transform:scale(.8);}
+      60%{opacity:1; transform:scale(1.05);}
+      100%{opacity:1; transform:scale(1);}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEART RAIN BACKGROUND -->
+  <div class="heart-bg" id="bg"></div>
+
+  <!-- PAGE 1 -->
+  <div class="page active" id="page1">
+    <div class="big-heart">❤️</div>
+    <div class="title">Happy One Year Anniversary Mera Jaan 🥺</div>
+    <p class="subtitle">
+      One year of laughs, tears, fights, late-night calls and pure love with you —  
+      and still my heart chooses you first, every single time. 💖
+    </p>
+    <button class="btn" onclick="nextPage(2)">
+      Januu maa My tumara sath 12 months tha manje 12 months 12 janam jeeyae saka tha tumara sath 💗 <br/>
+      Click to continue ➤
+    </button>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page" id="page2">
+    <div class="heading">Dil se lik tha hu 🥺Tumhara Monkey Paruuu 🐒tume manje chod ko chala ghae tho manje kon parruu bula gha !</div>
+
+    <div class="textbox">
+      From 01 December 2024, when you said “I Love You” for the first time, my whole world shifted and everything inside me felt new. Our New Year calls, birthday wishes at midnight, 8-hour conversations and those late-night talks from 10:30 PM to 2 AM slowly turned you from a message on my phone into a part of my heartbeat. On March 15th when our love reached home, things became serious, real and delicate — yet beautiful. Your father speaking to me felt like the first door of our future opening. May 13 was the hardest day, tension everywhere, anger and pressure from all sides, but I didn’t leave — because real love doesn’t run, it stays and stands strong. Even during exams, we still found each other between stress and silence. We loved deeply, fought deeply, but in the end we chose each other again and again. There were happy phases where you felt like comfort, like home, like necessity — not just love. You wished me on my birthday at 12AM even when it wasn’t safe for you, and that proved how real your love was. And today, with one full year completed, after every high and low, every tear and every smile, my answer remains the same  <span class="highlight">I love you, and I want you till Jannah. 🤍</span>
+    </div>
+
+    <button class="btn smallbtn" onclick="nextPage(3)">🥺 Next 🥺</button>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="page" id="page3">
+    <div class="final-card">
+      <div class="final-text">I Love You Janu 🥺 infinity say  ♾️  unconditionally say Diwana k saka 
+        januu my ghosa may bol tha soch tu nako jaa bol ko but dhil say nai janu 🥺 belive me dhil ka boat aacha hu my kd papa manje chod dhak ko jaa nako papa my nai so tume hange ne tume nai so my hanaga nee Meri janu 💞 
+Meri rani 💞 
+Meri heera ✨
+Meri wifey 😘 
+Meri Habibi 💝 
+Meri qalbi 💞 
+Meri meowww 😘 
+Meri bestie 💕
+Meri world 🌎 ho tum 
+Meri heart ❤ beat💗</div>
+      <div class="final-sub">
+        Not just for one year… but for every year, every lifetime,  
+        and InshaAllah all the way to Jannah. 🤲💕
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // HEART RAIN
+    const bg = document.getElementById("bg");
+    const heartEmojis = ["💗","💞","💕","💘"];
+
+    function createHeart(){
+      const h = document.createElement("span");
+      h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+      h.style.left = Math.random()*100 + "vw";
+      const size = 14 + Math.random()*20;
+      h.style.fontSize = size + "px";
+      const duration = 5 + Math.random()*6;
+      h.style.animationDuration = duration + "s";
+      bg.appendChild(h);
+      setTimeout(()=>h.remove(), duration*1000 + 1000);
+    }
+    // dense rain
+    setInterval(createHeart, 170);
+    for(let i=0;i<35;i++) createHeart();
+
+    // PAGE SWITCH + extra burst on page3
+    function nextPage(n){
+      document.querySelectorAll(".page").forEach(p=>{
+        p.classList.remove("active");
+      });
+      const page = document.getElementById("page"+n);
+      page.classList.add("active");
+
+      // extra burst hearts on final page
+      if(n===3){
+        for(let i=0;i<25;i++){
+          setTimeout(createHeart, i*60);
+        }
+      }
+    }
+  </script>
+</body>
+</html>
